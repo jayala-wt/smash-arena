@@ -2,12 +2,13 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
-const { registerArtilleryNamespace } = require('./game-modes/artillery');
-
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
-registerArtilleryNamespace(io);
+try {
+  const { registerArtilleryNamespace } = require('./game-modes/artillery');
+  registerArtilleryNamespace(io);
+} catch (_) {}
 
 const PORT = 3099;
 app.use(express.static(path.join(__dirname, 'public')));
